@@ -7,3 +7,12 @@ services:
     volumes: ["neo4j_data:/data"]
 volumes:
   neo4j_data:
+
+  web:
+    build: .
+    # Force uvicorn to bind to 0.0.0.0 and use Render's $PORT env variable
+    command: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      - PORT=${PORT:-8000}
