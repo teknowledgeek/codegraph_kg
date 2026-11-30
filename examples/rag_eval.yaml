@@ -1,0 +1,20 @@
+# Labeled questions for `python -m codegraph.rag_eval`.
+#   expect:            applicable file(s); a hit if ANY of them is returned (rank is measured)
+#   expect_none:       the right answer is "nothing applicable" (must return no files)
+#   expect_unimplemented: requirement ids the answer's context must flag as having no code yet
+#   needs_history:     only evaluated when the graph has git history (Commit nodes)
+cases:
+  - {q: "prevent duplicate charges when a payment is retried", expect: [src/billing/payments/processor.py]}
+  - {q: "which file integrates with Stripe",                   expect: [src/billing/payments/gateway.py]}
+  - {q: "where does checkout trigger a payment",               expect: [src/orders/checkout.py]}
+  - {q: "where is the charges table defined",                  expect: [src/billing/models.py]}
+  - {q: "how many retry attempts are allowed",                 expect: [src/billing/payments/processor.py]}
+  - {q: "legacy helper function",                              expect: [src/billing/utils.py]}
+  - {q: "idempotency key architecture decision",               expect: [src/billing/payments/processor.py]}
+  - {q: "where do we handle payment retries",                  expect: [src/billing/payments/processor.py]}
+  - {q: "which test covers duplicate charges",                 expect: [tests/test_processor.py]}
+  - {q: "REQ-110",                                             expect: [src/orders/checkout.py]}
+  - {q: "refund support",                                      expect_none: true, expect_unimplemented: [REQ-120]}
+  - {q: "kubernetes autoscaling policy",                       expect_none: true}
+  - {q: "what changed recently in the retry logic",            expect: [src/billing/payments/processor.py], needs_history: true}
+  - {q: "temporary debug dump helper",                         expect_none: true, needs_history: true}   # file was deleted

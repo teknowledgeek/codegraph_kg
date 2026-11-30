@@ -1,0 +1,17 @@
+// Generated from codegraph/ontology.py (Neo4j 5 syntax)
+CREATE CONSTRAINT businessgoal_id IF NOT EXISTS FOR (n:BusinessGoal) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT requirement_id IF NOT EXISTS FOR (n:Requirement) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT acceptancecriterion_id IF NOT EXISTS FOR (n:AcceptanceCriterion) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT system_id IF NOT EXISTS FOR (n:System) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT service_id IF NOT EXISTS FOR (n:Service) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT component_id IF NOT EXISTS FOR (n:Component) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT apicontract_id IF NOT EXISTS FOR (n:APIContract) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT adr_id IF NOT EXISTS FOR (n:ADR) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT repository_name IF NOT EXISTS FOR (n:Repository) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT file_path IF NOT EXISTS FOR (n:File) REQUIRE n.path IS UNIQUE;
+CREATE CONSTRAINT class_fqn IF NOT EXISTS FOR (n:Class) REQUIRE n.fqn IS UNIQUE;
+CREATE CONSTRAINT function_fqn IF NOT EXISTS FOR (n:Function) REQUIRE n.fqn IS UNIQUE;
+CREATE CONSTRAINT databasetable_name IF NOT EXISTS FOR (n:DatabaseTable) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT testcase_fqn IF NOT EXISTS FOR (n:TestCase) REQUIRE n.fqn IS UNIQUE;
+CREATE CONSTRAINT commit_sha IF NOT EXISTS FOR (n:Commit) REQUIRE n.sha IS UNIQUE;
+CREATE INDEX commit_ts IF NOT EXISTS FOR (c:Commit) ON (c.ts);

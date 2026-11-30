@@ -1,0 +1,39 @@
+contracts:
+  - {id: "api:charges.create", name: "POST /v1/charges", kind: api}
+systems:
+  - id: sys:billing
+    name: Billing Domain
+    kind: bounded_context
+    services:
+      - id: svc:payment-service
+        name: Payment-Service
+        exposes: ["api:charges.create"]
+        components:
+          - id: comp:payment-processor
+            name: PaymentProcessor
+            paths: ["src/billing/payments/processor.py"]
+            satisfies: [REQ-104]
+            depends_on: [comp:stripe-gateway, comp:billing-models]
+          - id: comp:stripe-gateway
+            name: StripeGatewayAdapter
+            paths: ["src/billing/payments/gateway.py"]
+            satisfies: [REQ-105]
+          - id: comp:billing-models
+            name: BillingModels
+            paths: ["src/billing/models.py"]
+  - id: sys:ordering
+    name: Ordering Domain
+    kind: bounded_context
+    services:
+      - id: svc:order-service
+        name: Order-Service
+        components:
+          - id: comp:checkout
+            name: Checkout
+            paths: ["src/orders/*"]
+            satisfies: [REQ-110]
+adrs:
+  - id: ADR-008
+    title: Enforce idempotency keys at the gateway
+    decision: Every charge call must carry an idempotency key.
+    constrains: [comp:payment-processor]
